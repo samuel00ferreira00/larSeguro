@@ -1,0 +1,14 @@
+[2026-04-19 13:20:56] Pedido IoT recebido {"event_type":"room_motion","utente_id":99999,"ip":"127.0.0.1"}
+[2026-04-19 13:20:56] Utente IoT nao encontrado {"utente_id":99999}
+[2026-04-19 13:20:57] Pedido IoT recebido {"event_type":"door_event","utente_id":99999,"ip":"127.0.0.1"}
+[2026-04-19 13:20:57] Utente IoT nao encontrado {"utente_id":99999}
+[2026-04-19 13:24:52] Pedido IoT recebido {"event_type":"room_motion","utente_id":1,"ip":"127.0.0.1"}
+[2026-04-19 13:24:52] Erro interno no endpoint IoT {"message":"Class \"Alerta\" not found","event_type":"room_motion","utente_id":1}
+[2026-04-19 13:24:53] Pedido IoT recebido {"event_type":"door_event","utente_id":1,"ip":"127.0.0.1"}
+[2026-04-19 13:24:53] Evento de porta registado {"utente_id":1,"door_state":"saiu","status_presenca":"fora_de_casa"}
+[2026-04-19 13:24:54] Pedido IoT recebido {"event_type":"door_event","utente_id":1,"ip":"127.0.0.1"}
+[2026-04-19 13:24:54] Evento de porta registado {"utente_id":1,"door_state":"entrou","status_presenca":"em_casa"}
+[2026-04-19 13:25:25] Pedido IoT recebido {"event_type":"room_motion","utente_id":1,"ip":"127.0.0.1"}
+[2026-04-19 13:25:25] Movimento IoT registado {"utente_id":1,"room":"sala","sensor":"Sensor Sala"}
+[2026-04-19 14:27:14] Pedido IoT recebido {"event_type":"room_motion","utente_id":1,"ip":"127.0.0.1"}
+[2026-04-19 14:27:14] Movimento IoT registado {"utente_id":1,"room":"sala","sensor":"Sensor Sala"}

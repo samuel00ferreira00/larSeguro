@@ -1,0 +1,708 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2149 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(Projeto Lar Seguro) Tj
+T*
+() Tj
+T*
+(Visao Geral) Tj
+T*
+() Tj
+T*
+(O Lar Seguro e uma aplicacao web em PHP com arquitetura simples de MVC, pensada para gerir) Tj
+T*
+(utentes, funcionarios, sensores, alertas e integracao com um ESP32. O projeto foi organizado) Tj
+T*
+(para funcionar em XAMPP e inclui:) Tj
+T*
+() Tj
+T*
+(- frontend em views/) Tj
+T*
+(- logica de negocio em controllers/) Tj
+T*
+(- acesso a dados em models/) Tj
+T*
+(- layouts reutilizaveis em layuts/) Tj
+T*
+(- configuracoes em config/) Tj
+T*
+(- rotas nomeadas em routes/) Tj
+T*
+(- integracao IoT em api/, scripts/ e arduino/) Tj
+T*
+() Tj
+T*
+(Estrutura Das Pastas) Tj
+T*
+() Tj
+T*
+(- index.php: landing page institucional.) Tj
+T*
+(- views/: paginas do sistema, login, dashboards, listas, detalhe e edicao.) Tj
+T*
+(- controllers/: autenticacao, CRUD administrativo e acoes de alertas.) Tj
+T*
+(- models/: camada de acesso a dados com BaseModel e modelos por tabela.) Tj
+T*
+(- layuts/: cabecalhos, navegacao, rodape e mensagens flash reutilizaveis.) Tj
+T*
+(- config/: base de dados, autenticacao, timezone, IoT e helpers de vista.) Tj
+T*
+(- routes/: rotas nomeadas e helpers route\(\), asset\(\) e e\(\).) Tj
+T*
+(- api/: endpoint de rececao de eventos do ESP32.) Tj
+T*
+(- scripts/: seeds, simuladores e tarefas de manutencao.) Tj
+T*
+(- arduino/: sketch do ESP32 e ficheiros de apoio ao circuito.) Tj
+T*
+(- public/: CSS e imagens.) Tj
+T*
+(- logs/: logs operacionais, incluindo o log do endpoint IoT.) Tj
+T*
+() Tj
+T*
+(Arquitetura Aplicacional) Tj
+T*
+() Tj
+T*
+(Rotas) Tj
+T*
+() Tj
+T*
+(As rotas estao centralizadas em routes/web.php. Em vez de espalhar caminhos pelos ficheiros,) Tj
+T*
+(as paginas usam route\('nome.da.rota'\). Isso deixa a navegacao mais consistente e reduz erros) Tj
+T*
+(em links e formul·rios.) Tj
+T*
+() Tj
+T*
+(Autenticacao) Tj
+T*
+() Tj
+T*
+(O bootstrap de autenticacao esta em config/auth.php. A sessao e iniciada automaticamente por) Tj
+T*
+(layuts/page_start.php, que tambem aplica:) Tj
+T*
+() Tj
+T*
+(- acesso apenas a convidados, quando necessario) Tj
+T*
+(- acesso autenticado) Tj
+T*
+(- verificacao basica de perfil) Tj
+T*
+(- mensagens flash) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 1548 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+() Tj
+T*
+(Models) Tj
+T*
+() Tj
+T*
+(O models/BaseModel.php fornece os metodos base:) Tj
+T*
+() Tj
+T*
+(- findAll\(\)) Tj
+T*
+(- findById\(\)) Tj
+T*
+(- create\(\)) Tj
+T*
+(- update\(\)) Tj
+T*
+(- delete\(\)) Tj
+T*
+() Tj
+T*
+(Os restantes models acrescentam consultas especificas, como:) Tj
+T*
+() Tj
+T*
+(- Utilizador::findByEmail\(\)) Tj
+T*
+(- Utente::findDetailedById\(\)) Tj
+T*
+(- Alerta::listRecentWithUtente\(\)) Tj
+T*
+(- Sensor::createDefaultSetForUtente\(\)) Tj
+T*
+(- TempoComodoUtente::upsertForUtente\(\)) Tj
+T*
+() Tj
+T*
+(Controllers) Tj
+T*
+() Tj
+T*
+(Os controladores tratam os fluxos HTTP. Os principais sao:) Tj
+T*
+() Tj
+T*
+(- AuthController: login) Tj
+T*
+(- LogoutController: logout) Tj
+T*
+(- FuncionarioController: criar, editar e remover funcionarios) Tj
+T*
+(- UtenteController: criar, editar, remover, suspender e reativar monitorizacao) Tj
+T*
+(- AlertaController: marcar alertas como resolvidos) Tj
+T*
+() Tj
+T*
+(Fluxos Principais) Tj
+T*
+() Tj
+T*
+(Login) Tj
+T*
+() Tj
+T*
+(O login valida o utilizador por e-mail e senha. Se a senha foi gravada com password_hash\(\),) Tj
+T*
+(o sistema usa password_verify\(\). Se o perfil for utente, o destino e o painel do utente;) Tj
+T*
+(caso contrario, o destino e o dashboard administrativo.) Tj
+T*
+() Tj
+T*
+(Registo De Utente) Tj
+T*
+() Tj
+T*
+(O registo cria, numa unica operacao:) Tj
+T*
+() Tj
+T*
+(- utilizador) Tj
+T*
+(- utente) Tj
+T*
+(- tempos por divisao) Tj
+T*
+(- sensores padrao) Tj
+T*
+() Tj
+T*
+(Isto e feito dentro de transacao para evitar dados incompletos.) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Length 1538 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(CRUD Administrativo) Tj
+T*
+() Tj
+T*
+(O projeto ficou com o CRUD principal funcional:) Tj
+T*
+() Tj
+T*
+(- criar utentes e funcionarios) Tj
+T*
+(- listar utentes e funcionarios) Tj
+T*
+(- detalhar utente) Tj
+T*
+(- editar utente e funcionario) Tj
+T*
+(- remover utente e funcionario) Tj
+T*
+(- suspender ou reativar monitorizacao do utente) Tj
+T*
+() Tj
+T*
+(Dashboards E Dados Reais) Tj
+T*
+() Tj
+T*
+(As vistas principais passaram a usar dados reais da base de dados:) Tj
+T*
+() Tj
+T*
+(- views/dashboard.php) Tj
+T*
+(- views/painel_utente.php) Tj
+T*
+(- views/lista_utentes.php) Tj
+T*
+(- views/lista_funcionarios.php) Tj
+T*
+(- views/alertas.php) Tj
+T*
+() Tj
+T*
+(Quando a base esta vazia, as paginas mostram estados vazios de forma segura. Quando existem) Tj
+T*
+(registos, os cards, tabelas e graficos passam a refletir os dados reais.) Tj
+T*
+() Tj
+T*
+(Integracao IoT) Tj
+T*
+() Tj
+T*
+(Sketch Do ESP32) Tj
+T*
+() Tj
+T*
+(O sketch esta em arduino/larSeguro.ino e agora faz:) Tj
+T*
+() Tj
+T*
+(- ligacao Wi-Fi) Tj
+T*
+(- envio HTTP POST) Tj
+T*
+(- autenticacao por token) Tj
+T*
+(- envio de eventos de movimento por divisao) Tj
+T*
+(- envio de eventos de porta) Tj
+T*
+(- reconexao Wi-Fi basica) Tj
+T*
+() Tj
+T*
+(Logica De Entrada E Saida) Tj
+T*
+() Tj
+T*
+(Os sensores da porta usam dois PIR:) Tj
+T*
+() Tj
+T*
+(- sensorInteriorPin) Tj
+T*
+(- sensorExteriorPin) Tj
+T*
+() Tj
+T*
+(A logica ficou:) Tj
+T*
+() Tj
+T*
+(- INTERIOR -> EXTERIOR dentro da janela temporal = saiu) Tj
+T*
+(- EXTERIOR -> INTERIOR dentro da janela temporal = entrou) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 1378 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+() Tj
+T*
+(Para reduzir falsos positivos, o sketch usa:) Tj
+T*
+() Tj
+T*
+(- debounce) Tj
+T*
+(- timeout da sequencia) Tj
+T*
+(- reset de sequencia invalida) Tj
+T*
+() Tj
+T*
+(Endpoint IoT) Tj
+T*
+() Tj
+T*
+(O endpoint api/sensor_event.php aceita:) Tj
+T*
+() Tj
+T*
+(- event_type = room_motion) Tj
+T*
+(- event_type = door_event) Tj
+T*
+() Tj
+T*
+(No room_motion, o backend:) Tj
+T*
+() Tj
+T*
+(- garante que o sensor existe) Tj
+T*
+(- grava a leitura) Tj
+T*
+(- atualiza status_presenca) Tj
+T*
+(- atualiza ultimo_comodo_movimento) Tj
+T*
+(- atualiza ultima_atividade) Tj
+T*
+(- regista historico) Tj
+T*
+(- resolve alerta de inatividade da mesma divisao, se existir) Tj
+T*
+() Tj
+T*
+(No door_event, o backend:) Tj
+T*
+() Tj
+T*
+(- atualiza o estado em_casa ou fora_de_casa) Tj
+T*
+(- atualiza a ultima presenca) Tj
+T*
+(- regista historico) Tj
+T*
+() Tj
+T*
+(Token IoT) Tj
+T*
+() Tj
+T*
+(O token partilhado fica em config/iot.php. O mesmo valor deve existir no sketch do ESP32.) Tj
+T*
+() Tj
+T*
+(Scripts De Apoio) Tj
+T*
+() Tj
+T*
+(Seed De Teste) Tj
+T*
+() Tj
+T*
+(scripts/seed_demo_iot_user.php cria um utente de teste valido para o fluxo IoT, caso ainda) Tj
+T*
+(nao exista.) Tj
+T*
+() Tj
+T*
+(Credenciais demo criadas durante a validacao:) Tj
+T*
+() Tj
+T*
+(- email: iot.demo@larseguro.local) Tj
+T*
+(- senha: Teste1234) Tj
+T*
+(- id_utente: 1) Tj
+T*
+() Tj
+T*
+(Simulador De Eventos) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 1672 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+() Tj
+T*
+(scripts/simulate_sensor_event.php permite simular o ESP32 pela linha de comandos.) Tj
+T*
+() Tj
+T*
+(Exemplos:) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(php scripts/simulate_sensor_event.php --type=room --utente=1 --room=sala) Tj
+T*
+(--base-url=http://127.0.0.1/larSeguro) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(php scripts/simulate_sensor_event.php --type=door --utente=1 --door=entrou) Tj
+T*
+(--base-url=http://127.0.0.1/larSeguro) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Alertas De Inatividade) Tj
+T*
+() Tj
+T*
+(scripts/check_inactivity_alerts.php verifica os utentes em_casa e gera alertas quando a) Tj
+T*
+(ultima atividade ultrapassa o tempo maximo configurado para a divisao atual.) Tj
+T*
+() Tj
+T*
+(Niveis usados:) Tj
+T*
+() Tj
+T*
+(- baixo) Tj
+T*
+(- medio) Tj
+T*
+(- critico) Tj
+T*
+() Tj
+T*
+(Qualidade E Limpeza) Tj
+T*
+() Tj
+T*
+(Durante a revisao global foram confirmados estes pontos:) Tj
+T*
+() Tj
+T*
+(- php -l sem erros de sintaxe em todo o projeto) Tj
+T*
+(- diagnosticos do editor sem erros novos) Tj
+T*
+(- links e formularios principais coerentes com as rotas) Tj
+T*
+(- dashboards e listagens ligados a dados reais) Tj
+T*
+(- endpoint IoT funcional) Tj
+T*
+(- geracao e resolucao automatica de alertas de inatividade funcional) Tj
+T*
+() Tj
+T*
+(Tambem foram feitos ajustes para deixar o codigo mais legivel:) Tj
+T*
+() Tj
+T*
+(- centralizacao de rotas e assets) Tj
+T*
+(- centralizacao de helpers de vista) Tj
+T*
+(- layouts reutilizaveis) Tj
+T*
+(- comentarios curtos nas partes menos obvias) Tj
+T*
+(- padronizacao de mensagens e nomes de metodos) Tj
+T*
+() Tj
+T*
+(Validacoes Feitas) Tj
+T*
+() Tj
+T*
+(As validacoes mais relevantes realizadas no ambiente local foram:) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Length 1731 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+() Tj
+T*
+(- login e logout) Tj
+T*
+(- CRUD principal de utentes e funcionarios) Tj
+T*
+(- rececao de evento door_event) Tj
+T*
+(- rececao de evento room_motion) Tj
+T*
+(- criacao automatica de alerta de inatividade) Tj
+T*
+(- resolucao automatica do alerta quando o movimento regressa) Tj
+T*
+(- logging do endpoint em logs/iot.log) Tj
+T*
+() Tj
+T*
+(Configuracao Atual Do ESP32) Tj
+T*
+() Tj
+T*
+(No momento da validacao, foi identificado o IP local:) Tj
+T*
+() Tj
+T*
+(- 172.20.10.5) Tj
+T*
+() Tj
+T*
+(O sketch ficou apontado para:) Tj
+T*
+() Tj
+T*
+(- http://172.20.10.5/larSeguro/api/sensor_event.php) Tj
+T*
+() Tj
+T*
+(Se a tua rede mudar, deves atualizar API_URL no ficheiro arduino/larSeguro.ino.) Tj
+T*
+() Tj
+T*
+(Recomendacoes Futuras) Tj
+T*
+() Tj
+T*
+(O projeto ja esta funcional, mas estas evolucoes melhorariam ainda mais a robustez:) Tj
+T*
+() Tj
+T*
+(- protecao CSRF nos formularios administrativos) Tj
+T*
+(- paginaÁ„o e pesquisa nas listagens) Tj
+T*
+(- confirmacoes modais em vez de confirm\(\)) Tj
+T*
+(- validacao mais forte no endpoint IoT) Tj
+T*
+(- fila de eventos offline no ESP32) Tj
+T*
+(- tarefa agendada real para check_inactivity_alerts.php) Tj
+T*
+(- logs com rotacao automatica) Tj
+T*
+() Tj
+T*
+(Ficheiros Mais Importantes) Tj
+T*
+() Tj
+T*
+(- config/database.php) Tj
+T*
+(- config/auth.php) Tj
+T*
+(- routes/web.php) Tj
+T*
+(- controllers/UtenteController.php) Tj
+T*
+(- controllers/FuncionarioController.php) Tj
+T*
+(- api/sensor_event.php) Tj
+T*
+(- scripts/check_inactivity_alerts.php) Tj
+T*
+(- scripts/simulate_sensor_event.php) Tj
+T*
+(- arduino/larSeguro.ino) Tj
+T*
+() Tj
+T*
+(Estado Final) Tj
+T*
+() Tj
+T*
+(O projeto encontra-se organizado, funcional e com a integracao IoT preparada para uso real) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 304 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+15 TL
+(em ambiente local com XAMPP e ESP32, desde que:) Tj
+T*
+() Tj
+T*
+(- o Apache e o MySQL estejam ativos) Tj
+T*
+(- o ESP32 esteja na mesma rede do servidor) Tj
+T*
+(- o Wi-Fi esteja configurado no sketch) Tj
+T*
+(- o UTENTE_ID usado pelo dispositivo exista na base de dados) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Pages /Kids [10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R] /Count 7 >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+11 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+12 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+13 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+14 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+15 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+16 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+17 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000002286 00000 n 
+0000003886 00000 n 
+0000005476 00000 n 
+0000006906 00000 n 
+0000008630 00000 n 
+0000010413 00000 n 
+0000010768 00000 n 
+0000010868 00000 n 
+0000010995 00000 n 
+0000011122 00000 n 
+0000011249 00000 n 
+0000011376 00000 n 
+0000011503 00000 n 
+0000011630 00000 n 
+0000011757 00000 n 
+trailer
+<< /Size 18 /Root 17 0 R >>
+startxref
+11807
+%%EOF
